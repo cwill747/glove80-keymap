@@ -186,6 +186,16 @@
             tapping-term-ms = <200>;
             bindings = <&mo>, <&rgb_ug_status_macro>;
         };
+        // HyprMac leader: hold = modifier (fires as soon as another key is
+        // pressed, unlike home row mods), tap = RGB status.
+        hypr: hypr {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HYPR_HOLD_TAP";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&kp>, <&rgb_ug_status_macro>;
+        };
     };
 };
 
@@ -4739,7 +4749,7 @@ macros {
               &kp TAB                         &kp Q  &LeftRing2 (W, LAYER_QWERTY)                         &kp E                         &kp R                  &kp T                                                                                                                                                                                                      &kp Y                          &kp U                          &kp I  &RightRing2 (O, LAYER_QWERTY)                             &kp P              &kp BSLH
          &mt LGUI ESC  &LeftPinky (A, LAYER_QWERTY)  &LeftRing1 (S, LAYER_QWERTY)  &LeftMiddy (D, LAYER_QWERTY)  &LeftIndex (F, LAYER_QWERTY)  &plain LAYER_Typing G                                                                                                                                                                                      &plain LAYER_Typing H  &RightIndex (J, LAYER_QWERTY)  &RightMiddy (K, LAYER_QWERTY)  &RightRing1 (L, LAYER_QWERTY)  &RightPinky (SEMI, LAYER_QWERTY)               &kp SQT
             &kp LSHFT                         &kp Z                         &kp X                         &kp C                         &kp V                  &kp B  &thumb LAYER_Function ESC                    &kp LEFT                             &kp DOWN                               &kp UP               &kp RIGHT  &thumb LAYER_System ENTER                  &kp N                          &kp M                      &kp COMMA                        &kp DOT                          &kp FSLH             &kp EQUAL
- &magic LAYER_Magic 0                      &kp HOME                     &kp PG_UP                     &kp PG_DN                       &kp END                         &thumb LAYER_Cursor SPACE  &thumb LAYER_Number BSPC    &thumb_lower_shift LAYER_Lower LSFT  &kp F18  &thumb LAYER_Mouse TAB  &space LAYER_Symbol ENTER                                          &parang_left                       &kp LBKT                       &kp RBKT                     &parang_right             &kp LCTRL
+ &hypr CAPS 0                              &kp HOME                     &kp PG_UP                     &kp PG_DN                       &kp END                         &thumb LAYER_Cursor SPACE  &thumb LAYER_Number BSPC    &thumb_lower_shift LAYER_Lower LSFT  &kp F18  &thumb LAYER_Mouse TAB  &space LAYER_Symbol ENTER                                          &parang_left                       &kp LBKT                       &kp RBKT                     &parang_right             &kp LCTRL
             >;
         };
 
